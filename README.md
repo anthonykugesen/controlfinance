@@ -185,7 +185,7 @@ Depois abra `http://localhost:8000/controlfinance.html`. Alternativas: `npx serv
 
 **Netlify:** envie a pasta (arrastando no painel ou conectando o repositório). Deixe o comando de build em branco e o diretório de publicação na raiz. O arquivo `_redirects` faz a página inicial do site abrir o `controlfinance.html`.
 
-**GitHub Pages:** a página inicial precisa se chamar `index.html`. Renomeie `controlfinance.html` para `index.html` (os caminhos relativos continuam válidos).
+**GitHub Pages:** a página inicial precisa se chamar `index.html`.
 
 Depois de publicar, lembre de autorizar o domínio em **Authentication > Domínios autorizados**.
 
