@@ -1,38 +1,47 @@
-.tab-content,
-.tab-content > * {
-    min-width: 0;
+/* ControlFinance - estilos: tema, componentes, responsividade e impressao */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ac:#10B981;--rs:#EF4444}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#09090B;--card:#121215;--bd:#27272A;--tx:#FAFAFA;--mu:#A1A1AA;--hv:#1A1A1F}
+:root[data-theme=light]{color-scheme:light;--bg:#FAFAFA;--card:#FFFFFF;--bd:#E4E4E7;--tx:#18181B;--mu:#71717A;--hv:#F4F4F5}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px}
+:root[data-theme=light] .card{box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.mu{color:var(--mu)} .num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;font-weight:500;font-size:13px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--hv)} .btn-p{background:var(--ac);border-color:var(--ac);color:#04130D}.btn-p:hover{background:#0EA371}
+.btn-d{color:var(--rs)} .btn svg,.nv svg{width:16px;height:16px}
+.inp{width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);outline:none}
+.inp:focus{border-color:var(--ac)} textarea.inp{height:auto;padding:8px 10px}
+label.f{display:block;font-size:12px;color:var(--mu);margin-bottom:12px}label.f>*:not(span){margin-top:4px}
+.nv{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--mu);font-weight:500;cursor:pointer;background:none;border:0;text-align:left}
+.nv:hover{background:var(--hv);color:var(--tx)} .nv.on{background:var(--hv);color:var(--tx)} .nv.on svg{color:var(--ac)}
+table{width:100%;border-collapse:collapse} th{font-weight:500;font-size:12px;color:var(--mu);text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd)}
+td{padding:10px 12px;border-bottom:1px solid var(--bd)} tr:last-child td{border-bottom:0}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--bd);color:var(--mu)} .badge.ok{color:var(--ac);border-color:rgba(16,185,129,.4)}
+.ib{padding:6px;border-radius:6px;background:none;border:0;color:var(--mu);cursor:pointer}.ib:hover{background:var(--hv);color:var(--tx)}.ib svg{width:15px;height:15px}
+.bar{height:6px;border-radius:99px;background:var(--hv);overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px}
+.ov{overflow-x:auto}
+@media print{
+ aside,header,.mob,.no-print,#mod,#toast{display:none!important}
+ :root[data-theme]{--bg:#fff;--card:#fff;--bd:#ddd;--tx:#000;--mu:#555;padding:0}
+ .md\:ml-60{margin-left:0!important} main{padding:0!important} .card{break-inside:avoid;box-shadow:none}
 }
 
-.chart-container {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    height: 240px;
-    max-height: 320px;
-}
+/* Scrollbar */
+*{scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
 
-.table-scroll {
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
 
-canvas {
-    max-width: 100%;
-}
+/* Pendências e vencimentos */
+.badge svg{width:11px;height:11px;display:inline-block;vertical-align:-1px;margin-right:3px}
+.badge.late{color:var(--rs);border-color:rgba(239,68,68,.45)}
+.badge.soon{color:#F59E0B;border-color:rgba(245,158,11,.45)}
 
-@media (min-width: 768px) {
-    .chart-container {
-        height: 320px;
-    }
-}
+/* Séries (recorrência e parcelas) */
+.badge.ser{margin-left:6px;white-space:nowrap}
 
-@media print {
-    .no-print { display: none !important; }
-    .print-only { display: block !important; }
-    body { background: white !important; color: black !important; }
-    #rep-chart-wrapper { page-break-inside: avoid; max-width: 100%; display: block; }
-    .chart-container { height: auto !important; max-height: 400px; page-break-inside: avoid; }
-    canvas { max-width: 100% !important; height: auto !important; }
-}
+/* Linhas clicáveis (projeção) */
+tr.clk{cursor:pointer}
+tr.clk:hover td,tr.sel td{background:var(--hv)}

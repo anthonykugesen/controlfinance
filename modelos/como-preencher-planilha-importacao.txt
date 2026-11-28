@@ -1,0 +1,146 @@
+COMO PREENCHER A PLANILHA DE IMPORTAÇÃO DO CONTROLFINANCE
+=========================================================
+
+Arquivo da planilha: modelo-importacao-controlfinance.xlsx
+
+Este guia explica, em linguagem simples, como preencher cada coluna da aba
+"Modelo" para importar seus lançamentos no ControlFinance.
+
+
+1. COMO A PLANILHA FUNCIONA
+---------------------------
+
+- Cada LINHA é um lançamento: uma compra, um salário, uma conta paga.
+- Cada COLUNA é uma informação desse lançamento (nome, valor, data...).
+- Comece a preencher na linha 2 da aba "Modelo". A linha 1 tem os nomes das
+  colunas e não pode ser alterada.
+- As células com fundo amarelo claro são as que você deve preencher.
+- A aba "Exemplos" mostra 7 linhas já preenchidas, com a explicação de cada
+  uma. Ela serve só para consulta: nada dela entra no arquivo que você vai
+  importar.
+- A aba "Instruções" traz um resumo deste guia.
+
+
+2. COLUNA POR COLUNA
+--------------------
+
+COLUNA A - titulo (obrigatório)
+  O nome do lançamento, do jeito que você vai reconhecer depois.
+  Exemplo: Supermercado Central
+  Cuidado: não escreva vírgula nem ponto e vírgula dentro do título. Esses
+  sinais separam as colunas do arquivo e bagunçam a linha.
+  Linhas sem título são ignoradas.
+
+COLUNA B - valor (obrigatório)
+  Digite só o número, sem "R$", sem ponto de milhar e sempre positivo.
+    Certo:   245,90      1800      5200,00
+    Errado:  R$ 245,90   1.800,00   -245,90
+  O ControlFinance não usa o sinal de menos. Quem diz se o valor é um gasto
+  ou um ganho é a coluna "tipo".
+
+COLUNA C - data (obrigatória)
+  Escreva ano, mês e dia, nesta ordem, separados por traço.
+    Certo:   2026-11-05   (quer dizer 5 de novembro de 2026)
+    Errado:  05/11/2026   5 de novembro   5/11
+  Datas escritas de outro jeito fazem a linha ser ignorada.
+  A coluna já vem formatada para esse padrão. Se o Excel mostrar um número
+  estranho (como 46331), clique na célula, abra "Formatar células" e escolha
+  o formato personalizado:  aaaa-mm-dd
+
+COLUNA D - tipo (obrigatório)
+  Clique na célula e escolha na lista:
+    ENTRADA  = dinheiro que entra (salário, venda, reembolso)
+    SAIDA    = dinheiro que sai (compra, conta, parcela)
+  Atenção: qualquer palavra diferente de ENTRADA (ou RECEITA / INCOME) é
+  tratada como saída. Se você digitar errado numa entrada, ela vira gasto.
+  Por isso, prefira sempre escolher na lista.
+
+COLUNA E - categoria (opcional)
+  O grupo do lançamento, como Alimentação, Moradia, Saúde, Transporte.
+  - Se o ControlFinance já tiver uma categoria com esse nome, ela é usada
+    (maiúsculas e minúsculas não fazem diferença).
+  - Se não tiver, uma categoria nova é criada, com cor padrão e sem limite
+    de gasto.
+  - Pode deixar em branco.
+
+COLUNA F - status (opcional)
+  Clique na célula e escolha na lista:
+    PAID     = já foi pago ou recebido
+    PENDING  = ainda vai acontecer (por exemplo, uma conta que vence no
+               fim do mês)
+  Se deixar em branco, o lançamento conta como pago.
+  Escreva exatamente assim, em inglês e em maiúsculas. As palavras "Pago" e
+  "Pendente" NÃO funcionam: "Pendente" seria tratado como pago.
+
+COLUNA G - conta (opcional)
+  Onde o dinheiro está, como Conta Corrente ou Carteira.
+  O nome precisa ser IGUAL ao da conta cadastrada no ControlFinance.
+  Se ficar em branco, ou se o nome for diferente, o lançamento vai para a
+  "Conta padrão". A importação não cria contas novas.
+
+
+3. EXEMPLOS PREENCHIDOS
+-----------------------
+
+titulo                    valor     data        tipo     categoria    status   conta
+Salário                   5200,00   2026-11-05  ENTRADA  Salário      PAID     Conta Corrente
+Supermercado Central      245,90    2026-11-06  SAIDA    Alimentação  PAID     Conta Corrente
+Conta de luz              180,35    2026-11-20  SAIDA    Moradia      PENDING  Conta Corrente
+Venda de bicicleta usada  350,00    2026-11-12  ENTRADA  Extras       PAID     Carteira
+Freelance de design       1800,00   2026-11-28  ENTRADA  Freelance    PENDING  Conta Corrente
+Farmácia                  42,50     2026-11-14  SAIDA    Saúde        PAID     (em branco)
+Cinema                    60,00     2026-11-15  SAIDA    (em branco)  (em branco)  (em branco)
+
+O que cada exemplo mostra:
+  1. Salário: dinheiro que entrou e já foi recebido.
+  2. Supermercado: gasto já pago. O valor é positivo; a coluna tipo (SAIDA)
+     é que diz que é gasto.
+  3. Conta de luz: conta ainda não paga (PENDING). O app avisa quando ela
+     estiver perto de vencer.
+  4. Venda de bicicleta: dinheiro extra recebido em espécie, na conta
+     Carteira (essa conta precisa existir no app com esse nome).
+  5. Freelance: dinheiro que você ainda vai receber (PENDING).
+  6. Farmácia: conta em branco, então vai para a Conta padrão.
+  7. Cinema: só as 4 primeiras colunas preenchidas (as obrigatórias). Sem
+     categoria, sem conta e, com o status vazio, conta como pago.
+
+
+4. ERROS MAIS COMUNS
+--------------------
+
+- Colar uma planilha antiga por cima do modelo. Use "Colar como valores" e
+  confira depois as colunas data, valor, tipo e status.
+- Valores com "R$" ou com ponto de milhar (1.234,56). Deixe só o número.
+- Datas em formato brasileiro (05/11/2026). Use 2026-11-05.
+- Digitar o tipo à mão, com erro. Escolha ENTRADA ou SAIDA na lista.
+- Escrever "Pago" ou "Pendente" no status. Use PAID ou PENDING.
+- Nome de conta diferente do que está no app (o lançamento vai para a Conta
+  padrão).
+
+
+5. DEPOIS DE PREENCHER: GERAR O ARQUIVO E IMPORTAR
+--------------------------------------------------
+
+1. Confira se a aba "Modelo" está aberta (é ela que será salva).
+2. No Excel: Arquivo > Salvar como > escolha "CSV UTF-8 (delimitado por
+   vírgulas)". No Excel em português, o separador gerado é o ponto e
+   vírgula, e o ControlFinance aceita os dois.
+   - Google Planilhas: Arquivo > Fazer download > Valores separados por
+     vírgulas (.csv).
+   - LibreOffice Calc: Arquivo > Salvar como > Texto CSV, com codificação
+     UTF-8.
+3. No ControlFinance, abra Relatórios > Importar CSV e escolha o arquivo.
+4. O app verifica o arquivo antes de importar.
+
+
+6. O QUE O CONTROLFINANCE FAZ AO IMPORTAR
+-----------------------------------------
+
+- Linhas sem título, com valor inválido ou com data fora do padrão
+  AAAA-MM-DD são ignoradas e contadas no aviso final.
+- Linhas iguais a lançamentos que você já tem (mesmo título, data, valor e
+  tipo) são ignoradas por padrão, para não duplicar.
+- O mesmo arquivo só pode ser importado uma vez. Para importar de novo, o
+  app mostra uma tela de verificação e pede confirmação.
+- A importação cria lançamentos comuns. Parcelas e recorrências não são
+  geradas por arquivo CSV.

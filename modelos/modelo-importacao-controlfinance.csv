@@ -1,0 +1,4 @@
+﻿titulo;valor;data;tipo;categoria;status;conta
+Salário;5200,00;2026-11-05;ENTRADA;Salário;PAID;Conta Corrente
+Supermercado Central;245,90;2026-11-06;SAIDA;Alimentação;PAID;Conta Corrente
+Conta de luz;180,35;2026-11-20;SAIDA;Moradia;PENDING;Conta Corrente
